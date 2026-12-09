@@ -1,0 +1,57 @@
+/* Kalendaryo design tokens: the single source of truth for every module.
+   Contrast ratios (WCAG 2.x) are measured against the ground each pair is used on. */
+:root {
+  /* Ground and ink */
+  --paper: #FFFFFF;
+  --paper-2: #F7F6F1;          /* tear-off sheet */
+  --ink: #111111;              /* 18.9:1 on paper */
+  --ink-2: #4B5563;            /* 7.56:1 on paper, 7.0:1 on paper-2 */
+  --rule: #111111;
+  --hair: #D4D4D0;
+  --control: #6B6F76;          /* control borders, 5.05:1 (>= 3:1, SC 1.4.11) */
+
+  /* World colours */
+  --band: #0E5A3A;             /* sponsor-band green; white text 8.26:1 */
+  --band-ink: #FFFFFF;
+  --band-soft: #D9EDE2;        /* secondary text on band 6.75:1 */
+  --marigold: #FFD23F;         /* hold ribbon, selected accent; ink 13.08:1 */
+  --holiday: #B3121F;          /* holiday / closed print; 6.95:1 on paper */
+  --ballpoint: #1F3FA8;        /* circled day, focus ring; 8.99:1 on paper */
+
+  /* State colours (always paired with an icon and a word) */
+  --open: #0E5A3A;             /* 8.26:1 on paper */
+  --few: #8A4B00;              /* 6.8:1 on paper */
+  --few-bg: #FFF4DB;
+  --full: #111111;             /* Full is ink + struck numeral + X glyph; red is reserved for closed/holiday */
+  --full-bg: #F1F2F4;
+  --muted: #6B7280;            /* past/closed numerals, 4.83:1 (never on paper-2) */
+
+  /* Type */
+  --font-read: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fs-xs: 0.75rem;   /* 12px: status lines only, always bold */
+  --fs-sm: 0.875rem;  /* 14px */
+  --fs-md: 1rem;      /* 16px body */
+  --fs-lg: 1.125rem;  /* 18px */
+  --fs-xl: 1.375rem;  /* 22px */
+  --fs-num-cell: 2.125rem;  /* 34px day numerals (mobile) */
+  --fs-month: 3.5rem;       /* 56px month */
+
+  /* Shape and space */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --tap: 44px;
+  --shadow-sheet: 0 -6px 18px rgb(17 17 17 / 0.10);
+  --shadow-lift: 0 4px 12px rgb(17 17 17 / 0.12);
+
+  /* Focus: 3px ballpoint ring outside a 2px paper gap */
+  --focus: 0 0 0 2px var(--paper), 0 0 0 5px var(--ballpoint);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms; --t-med: 280ms; --t-draw: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; --t-draw: 0ms; }
+}
