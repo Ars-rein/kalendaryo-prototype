@@ -26,6 +26,18 @@
   --full-bg: #F1F2F4;
   --muted: #6B7280;            /* past/closed numerals, 4.83:1 (never on paper-2) */
 
+  /* Surfaces and interaction states */
+  --hover: #FFF8DA;            /* hover on open days/slots; open 7.75:1, few 6.38:1 */
+  --band-hover: #0A4730;       /* primary button hover; white text 10.73:1 */
+  --ink-hover: #2A2A2A;        /* ink button hover; white text 14.35:1 */
+  --verify-bg: #E7F2EC;        /* verification note; ink 16.46:1 */
+
+  /* Smartwatch (OLED black ground) */
+  --watch-case: #2B2F36;
+  --watch-ground: #000000;
+  --watch-ink: #FFFFFF;        /* 21:1 */
+  --watch-open: #7DD3A8;       /* 11.76:1 on black; marigold is 14.54:1 */
+
   /* Type */
   --font-read: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-num: 'Barlow Condensed', 'Arial Narrow', sans-serif;

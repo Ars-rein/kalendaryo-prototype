@@ -170,7 +170,7 @@ export default function AvailabilityCalendar({ monthIdx, onMonth, selected, focu
                         {statusWord(d)}
                       </span>
                       <span className={`day__s day__s--short${d.kind === 'holiday' ? ' is-name' : ''}`} aria-hidden="true">
-                        {d.kind !== 'holiday' && d.kind !== 'full' && <StatusGlyph kind={glyphKind(d)} />}
+                        {d.kind !== 'holiday' && <StatusGlyph kind={glyphKind(d)} />}
                         {shortWord(d)}
                       </span>
                       {isSel && (

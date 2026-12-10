@@ -21,7 +21,7 @@ export function TimeSlotCard({ slot, checked, onChange, name, disabled }) {
         checked={checked}
         disabled={isFull || disabled}
         onChange={() => onChange(slot)}
-        aria-label={`${range}, ${isFull ? t.fullLong : t.slotsLeftLong(slot.left)}`}
+        aria-label={`${fmt.spokenRange(slot.start, slot.end, t.to)}, ${isFull ? t.fullLong : t.slotsLeftLong(slot.left)}`}
       />
       <span className="slot__radio" aria-hidden="true" />
       <span className="slot__time num" aria-hidden="true">{range}</span>

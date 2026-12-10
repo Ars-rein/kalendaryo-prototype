@@ -5,7 +5,7 @@ Passport Appointment System. Student concept for IT 114 (Caraga State University
 official DFA website. All slots, dates and phone numbers are sample data.
 
 ## Run it
-- **Windows:** double-click `start-prototype.bat` (needs Node.js). It opens http://localhost:4173/.
+- **Windows:** double-click `start-prototype.bat` (needs Node.js 20.19+ on version 20, or 22.12+; Node 21 is not supported). It opens http://localhost:4173/.
 - **Any OS:** `npm install`, then `npm run dev` (editing) or `npm run build && npm run preview`.
 
 Smartwatch adaptation: add `#watch` to the URL, or use the footer link.

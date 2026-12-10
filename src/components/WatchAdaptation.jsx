@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronUp, ChevronDown, Check, QrCode, Navigation, Smartphone } from 'lucide-react';
 import { useLang, fmt, STR } from '../i18n.js';
-import { getDay } from '../data.js';
+import { getDay, OFFICE } from '../data.js';
 import StatusGlyph from './StatusGlyph.jsx';
 
 const W = {
@@ -55,6 +55,17 @@ export default function WatchAdaptation() {
   const ap = (x) => (Number(x.split(':')[0]) < 12 ? 'AM' : 'PM');
   const dayLabel = day.date.toLocaleDateString(lang === 'fil' ? 'fil-PH' : 'en-PH', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
 
+  // Swipe up/down on the watch face moves to the next/previous open time.
+  const startY = useRef(null);
+  function onPointerDown(e) { startY.current = e.clientY; }
+  function onPointerUp(e) {
+    if (startY.current === null) return;
+    const dy = e.clientY - startY.current;
+    startY.current = null;
+    if (Math.abs(dy) < 30) return;
+    setI((v) => (dy < 0 ? Math.min(open.length - 1, v + 1) : Math.max(0, v - 1)));
+  }
+
   function onKey(e) {
     if (e.key === 'ArrowUp') { e.preventDefault(); setI((v) => Math.max(0, v - 1)); }
     if (e.key === 'ArrowDown') { e.preventDefault(); setI((v) => Math.min(open.length - 1, v + 1)); }
@@ -67,7 +78,8 @@ export default function WatchAdaptation() {
       <div className="watches">
         <figure className="watchfig">
           <div className="watch-shell">
-            <div className="watch" role="group" aria-label={w.a} tabIndex={0} onKeyDown={onKey}>
+            <div className="watch" role="group" aria-label={w.a} tabIndex={0} onKeyDown={onKey}
+              onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { startY.current = null; }}>
               <p className="wf-big num" aria-live="polite">
                 {fmt.time(s.start)}<span className="wf-ap">{ap(s.start)}</span>
                 <span className="sr-only"> {w.to} {fmt.time(s.end)} {ap(s.end)}, {STR[lang].slotsLeftLong(s.left)}</span>
@@ -89,7 +101,7 @@ export default function WatchAdaptation() {
           <div className="watch-shell">
             <div className="watch">
               <p className="wf-big num">{fmt.time(s.start)}<span className="wf-ap">{ap(s.start)}</span></p>
-              <p className="wf-mid">{dayLabel} · CO Butuan</p>
+              <p className="wf-mid">{dayLabel} · <span aria-hidden="true">{OFFICE.short}</span><span className="sr-only">{OFFICE[lang]}</span></p>
               <p className="wf-chip is-few"><StatusGlyph kind="few" />{w.held} · {w.toConfirm}</p>
               <button type="button" className="wbtn"><Check size={18} aria-hidden="true" />{w.confirm}</button>
               <button type="button" className="wbtn wbtn--ghost"><Smartphone size={16} aria-hidden="true" />{w.phone}</button>
@@ -102,7 +114,7 @@ export default function WatchAdaptation() {
           <div className="watch-shell">
             <div className="watch">
               <p className="wf-big num">{fmt.time(s.start)}<span className="wf-ap">{ap(s.start)}</span></p>
-              <p className="wf-mid">{w.tomorrow} · DFA CO Butuan</p>
+              <p className="wf-mid">{w.tomorrow} · <span aria-hidden="true">DFA {OFFICE.short}</span><span className="sr-only">{OFFICE[lang]}</span></p>
               <p className="wf-chip is-open"><Check size={14} aria-hidden="true" />{w.confirmed}</p>
               <button type="button" className="wbtn"><QrCode size={18} aria-hidden="true" />{w.qr}</button>
               <button type="button" className="wbtn wbtn--ghost"><Navigation size={16} aria-hidden="true" />{w.dir}</button>

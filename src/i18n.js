@@ -65,7 +65,8 @@ export const STR = {
     demoExpire: 'End the hold now',
     demoNone: 'Show a month with no slots',
     demoReset: 'Reset the demo',
-    slotsLeftLong: (n) => `${n} slots left`,
+    slotsLeftLong: (n) => (n === 1 ? '1 slot open' : `${n} slots open`),
+    to: 'to',
     fullLong: 'full, no slots left',
     closedLong: 'office closed',
     pastLong: 'date has passed',
@@ -133,6 +134,7 @@ export const STR = {
     demoNone: 'Ipakita ang buwang walang slot',
     demoReset: 'I-reset ang demo',
     slotsLeftLong: (n) => `${n} slot pa ang bakante`,
+    to: 'hanggang',
     fullLong: 'puno na, walang bakante',
     closedLong: 'sarado ang opisina',
     pastLong: 'lumipas na ang petsa',
@@ -157,5 +159,10 @@ export const fmt = {
   range: (s, e) => {
     const ap = (x) => (Number(x.split(':')[0]) < 12 ? 'AM' : 'PM');
     return `${fmt.time(s)} – ${fmt.time(e)} ${ap(e)}`;
+  },
+  // Spoken form for screen readers: "10:30 to 11:30 AM" instead of reading the dash.
+  spokenRange: (s, e, to) => {
+    const ap = (x) => (Number(x.split(':')[0]) < 12 ? 'AM' : 'PM');
+    return `${fmt.time(s)} ${to} ${fmt.time(e)} ${ap(e)}`;
   },
 };

@@ -40,7 +40,7 @@ export default function SessionTimer({ seconds, extensionsLeft, onExtend, expire
         className="btn btn--ribbon"
         onClick={onExtend}
         disabled={extensionsLeft === 0}
-        aria-label={`${t.addLabel}. ${t.addsLeft(extensionsLeft)}`}
+        aria-label={`${t.add}: ${t.addLabel}. ${t.addsLeft(extensionsLeft)}`}
       >
         {t.add}
       </button>
