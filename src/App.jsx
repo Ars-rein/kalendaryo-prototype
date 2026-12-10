@@ -127,8 +127,8 @@ export default function App() {
           <p className="band__sub">{t.concept}</p>
         </div>
         <div className="lang" role="group" aria-label={t.langGroup}>
-          <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en" aria-label="English"><span aria-hidden="true">EN</span></button>
-          <button type="button" aria-pressed={lang === 'fil'} onClick={() => setLang('fil')} lang="fil" aria-label="Filipino"><span aria-hidden="true">FIL</span></button>
+          <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en" aria-label="EN, English"><span aria-hidden="true">EN</span></button>
+          <button type="button" aria-pressed={lang === 'fil'} onClick={() => setLang('fil')} lang="fil" aria-label="FIL, Filipino"><span aria-hidden="true">FIL</span></button>
         </div>
       </div>
     </header>
